@@ -107,14 +107,14 @@ button:hover,
 
 .book-shell {
   padding: 14px;
-  max-width: 980px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
 .book-viewport {
   position: relative;
-  width: min(92vw, 820px);
-  aspect-ratio: 210 / 297;
+  width: min(92vw, 680px);
+  aspect-ratio: 9 / 16;
   height: auto;
   margin: 0 auto;
   border-radius: 10px;
@@ -331,7 +331,7 @@ button:hover,
 
 @media print {
   @page {
-    size: A4 portrait;
+    size: auto;
     margin: 10mm;
   }
 
@@ -365,7 +365,7 @@ button:hover,
   .book-viewport {
     width: 100%;
     aspect-ratio: auto;
-    height: 277mm;
+    height: auto;
     border: 0;
     border-radius: 0;
     perspective: none;

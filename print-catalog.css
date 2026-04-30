@@ -52,7 +52,7 @@ button {
 
 .sheet-page {
   width: 100%;
-  aspect-ratio: 210 / 297;
+  aspect-ratio: 9 / 16;
   border: 0;
 }
 
@@ -94,7 +94,7 @@ button {
 
 @media print {
   @page {
-    size: A4 portrait;
+    size: auto;
     margin: 8mm;
   }
 
