@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог Mariya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a id="top"></a>
+    <header class="topbar no-print">
+      <div class="brand">Каталог Mariya</div>
+      <div class="actions">
+        <button type="button" id="printBtn">PDF с оглавлением</button>
+      </div>
+    </header>
+
+    <main class="catalog-root">
+      <section class="sheet book-shell" id="bookShell">
+        <div class="page-controls no-print">
+          <button type="button" id="prevPageBtn">◀ Пред.</button>
+          <button type="button" id="nextPageBtn">След. ▶</button>
+          <button type="button" id="toStartBtn">В начало ↑</button>
+          <span id="currentPageLabel">Лист 1</span>
+        </div>
+        <div class="book-viewport" id="bookViewport" aria-live="polite">
+          <div class="flip-side flip-left" id="flipLeft" aria-hidden="true"></div>
+          <div class="flip-side flip-right" id="flipRight" aria-hidden="true"></div>
+          <div class="book-page-layer" id="pageLayer"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

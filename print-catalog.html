@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Каталог Mariya — PDF с оглавлением</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./print-catalog.css" />
+  </head>
+  <body>
+    <header class="topbar no-print">
+      <h1>PDF-вариант с оглавлением</h1>
+      <button type="button" id="savePdfBtn">Печать / Сохранить PDF</button>
+    </header>
+
+    <main id="printRoot"></main>
+    <script src="./libs/pdf.min.js?v=2"></script>
+    <script src="./print-catalog.js?v=2"></script>
+  </body>
+  </html>

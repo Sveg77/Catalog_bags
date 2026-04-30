@@ -1,0 +1,373 @@
+:root {
+  --bg: #f4f1ed;
+  --paper: #ffffff;
+  --ink: #312e2a;
+  --accent: #7b5f4a;
+  --muted: #7d746a;
+  --shadow: 0 16px 36px rgba(38, 30, 20, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(244, 241, 237, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #ded7d0;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+button,
+.btn-top {
+  border: 1px solid #cabeb2;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover,
+.btn-top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.catalog-root {
+  width: min(1280px, 94vw);
+  margin: 20px auto 48px;
+  display: grid;
+  gap: 20px;
+}
+
+.sheet {
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.toc-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px dashed #ddd3c7;
+  padding-bottom: 8px;
+}
+
+.toc-row a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.toc-row a:hover {
+  color: var(--accent);
+}
+
+.page-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+#currentPageLabel {
+  margin-left: auto;
+  color: #665f56;
+  font-weight: 600;
+}
+
+.book-shell {
+  padding: 14px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.book-viewport {
+  position: relative;
+  width: min(92vw, 820px);
+  aspect-ratio: 210 / 297;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ddd3c7;
+  background: #fff;
+  perspective: 1800px;
+}
+
+.book-page-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.book-page {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  overflow: hidden;
+}
+
+.book-page::after {
+  content: "";
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  width: 18px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.7) 45%,
+    rgba(255, 255, 255, 0.95) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(0.3px);
+}
+
+.book-page iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.book-page.toc-page {
+  padding: 26px;
+  overflow: auto;
+}
+
+.book-page.toc-page h2 {
+  margin-top: 0;
+}
+
+.toc-inner {
+  display: grid;
+  gap: 10px;
+}
+
+.flip-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 5;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.flip-left {
+  left: 0;
+}
+
+.flip-right {
+  right: 0;
+}
+
+.book-viewport.toc-active .flip-side {
+  pointer-events: none;
+  cursor: default;
+}
+
+.book-page.flip-out-next {
+  transform-origin: right center;
+  animation: flipOutNext 0.95s cubic-bezier(0.2, 0.75, 0.15, 1) forwards;
+}
+
+.book-page.flip-out-next::after {
+  right: -8px;
+  animation: edgeGlintRight 0.95s ease-out forwards;
+}
+
+.book-page.flip-in-next {
+  transform-origin: right center;
+  animation: flipInNext 0.95s cubic-bezier(0.2, 0.75, 0.15, 1) forwards;
+}
+
+.book-page.flip-in-next::after {
+  left: -8px;
+  animation: edgeGlintLeft 0.95s ease-out forwards;
+}
+
+.book-page.flip-out-prev {
+  transform-origin: left center;
+  animation: flipOutPrev 0.95s cubic-bezier(0.2, 0.75, 0.15, 1) forwards;
+}
+
+.book-page.flip-out-prev::after {
+  left: -8px;
+  animation: edgeGlintLeft 0.95s ease-out forwards;
+}
+
+.book-page.flip-in-prev {
+  transform-origin: left center;
+  animation: flipInPrev 0.95s cubic-bezier(0.2, 0.75, 0.15, 1) forwards;
+}
+
+.book-page.flip-in-prev::after {
+  right: -8px;
+  animation: edgeGlintRight 0.95s ease-out forwards;
+}
+
+@keyframes flipOutNext {
+  from {
+    transform: rotateY(0deg) skewY(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    transform: rotateY(112deg) skewY(-1.5deg) scale(0.99);
+    opacity: 0.12;
+    box-shadow: -36px 0 50px rgba(0, 0, 0, 0.22);
+  }
+}
+
+@keyframes flipInNext {
+  from {
+    transform: rotateY(-112deg) skewY(1.5deg) scale(0.99);
+    opacity: 0.08;
+    box-shadow: 36px 0 50px rgba(0, 0, 0, 0.2);
+  }
+  to {
+    transform: rotateY(0deg) skewY(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes flipOutPrev {
+  from {
+    transform: rotateY(0deg) skewY(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    transform: rotateY(-112deg) skewY(1.5deg) scale(0.99);
+    opacity: 0.12;
+    box-shadow: 36px 0 50px rgba(0, 0, 0, 0.22);
+  }
+}
+
+@keyframes flipInPrev {
+  from {
+    transform: rotateY(112deg) skewY(-1.5deg) scale(0.99);
+    opacity: 0.08;
+    box-shadow: -36px 0 50px rgba(0, 0, 0, 0.2);
+  }
+  to {
+    transform: rotateY(0deg) skewY(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes edgeGlintRight {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  55% {
+    opacity: 0.8;
+    transform: translateX(-12px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+@keyframes edgeGlintLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  55% {
+    opacity: 0.8;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .no-print,
+  .topbar {
+    display: none !important;
+  }
+
+  .catalog-root {
+    width: 100%;
+    margin: 0;
+    gap: 0;
+  }
+
+  .sheet {
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .book-shell {
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .book-viewport {
+    width: 100%;
+    aspect-ratio: auto;
+    height: 277mm;
+    border: 0;
+    border-radius: 0;
+    perspective: none;
+  }
+}
